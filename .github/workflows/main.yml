@@ -1,0 +1,28 @@
+name: build nodejs Application
+on:
+ workflow_dispatch:
+ push:
+  branches:
+   - main
+ pull_request:
+  branches:
+   - main
+jobs:
+  job1:
+   runs-on: ubuntu-latest
+   steps:
+    - name: Clone the repo
+      uses: actions/checkout@v4
+    - name: Install nodejs
+      uses: actions/setup-node@v4
+      with:
+          node-version: 18
+          cache: 'npm'
+    - name: Install dependencies
+      run: npm ci
+    - name: Executes test cases
+      run: npm test
+    - name: Build the code
+      run: npm run build
+    - name: Deploy the code
+      run: echo 'Deploy the code'
